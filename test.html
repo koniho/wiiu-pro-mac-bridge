@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Wii U Pro Controller test</title>
+<style>
+  body { font: 16px system-ui; max-width: 40rem; margin: 2rem auto; padding: 0 1rem }
+  #buttons { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 }
+  #buttons span { border: 1px solid #888; border-radius: .4rem; padding: .3rem .6rem }
+  #buttons .on { background: #0a6; color: #fff }
+  button { font: inherit; padding: .4rem .8rem }
+</style>
+<h1>Wii U Pro Controller test</h1>
+<p id="status" role="status">Connecting</p>
+<div id="buttons"></div>
+<p>Left stick <code id="left">0, 0</code> · Right stick <code id="right">0, 0</code></p>
+<button data-strength="1">Strong buzz</button>
+<button data-strength="0.4">Light buzz</button>
+<script src="/wiiu.js"></script>
+<script>
+  const names = ['B', 'A', 'Y', 'X', 'L', 'R', 'ZL', 'ZR', '−', '+', 'L stick', 'R stick', 'Up', 'Down', 'Left', 'Right', 'Home']
+  const $ = (id) => document.getElementById(id)
+  const keys = names.map((name) => $('buttons').appendChild(Object.assign(document.createElement('span'), { textContent: name })))
+  addEventListener('wiiu-status', ({ detail }) => {
+    const text = detail.connected ? 'Connected' : detail.status
+    if ($('status').textContent !== text) $('status').textContent = text
+  })
+  document.querySelectorAll('button').forEach((button) => {
+    button.onclick = () => navigator.getGamepads()[0]?.vibrationActuator?.playEffect('dual-rumble', { duration: 400, strongMagnitude: +button.dataset.strength })
+  })
+  requestAnimationFrame(function draw() {
+    const pad = navigator.getGamepads()[0]
+    keys.forEach((key, n) => key.classList.toggle('on', !!pad?.buttons[n]?.pressed))
+    const axes = pad?.axes ?? [0, 0, 0, 0]
+    $('left').textContent = `${axes[0]}, ${axes[1]}`
+    $('right').textContent = `${axes[2]}, ${axes[3]}`
+    requestAnimationFrame(draw)
+  })
+</script>
+</html>
