@@ -54,3 +54,7 @@ Unpairing also takes a moment. Pairing again too soon deletes the new pairing, s
 
 - [zospy/wiiu-pro-mac](https://github.com/zospy/wiiu-pro-mac) and [Demoncoeur/retro-rewind-macos-dsu](https://github.com/Demoncoeur/retro-rewind-macos-dsu), whose notes explained the drop after pairing.
 - [WiiBrew](https://wiibrew.org/wiki/Wiimote) and [WiiUBrew](https://wiiubrew.org/wiki/Pro_Controller) for the protocol.
+
+## License
+
+[MIT](LICENSE)
