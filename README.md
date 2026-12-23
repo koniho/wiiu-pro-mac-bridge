@@ -23,7 +23,7 @@ To use it in a game you run locally, load this before the game's own code:
 <script src="http://127.0.0.1:5252/wiiu.js"></script>
 ```
 
-The controller then appears in `navigator.getGamepads()` with the standard layout, and `vibrationActuator.playEffect('dual-rumble', …)` works. Buttons are mapped by position, so button 0 is the bottom one, marked **B**.
+The controller then appears in `navigator.getGamepads()` with the standard layout, and `vibrationActuator.playEffect('dual-rumble', …)` works. Buttons match their letters: button 0 is the one marked **A**, then **B**, **X** and **Y**. On an Xbox controller those letters sit in different places, so change `letters` in `wiiu.js` if your game cares about position instead.
 
 ## Limits
 
@@ -31,7 +31,7 @@ The controller then appears in `navigator.getGamepads()` with the standard layou
 - Only pages served from `localhost` or `127.0.0.1` can use it. It does not create a system-wide gamepad, which needs an entitlement from Apple.
 - It relies on private Apple calls, so a macOS update could break it.
 - The motor is only on or off. Lighter rumble is made by switching it quickly.
-- After the controller has been switched off, pressing **A** should reconnect it without SYNC. This hasn't been tested yet.
+- While the server is running, pressing **A** reconnects the controller without SYNC. In testing, one attempt dropped straight away and the next one held. If it won't come back, press SYNC again.
 
 ## How pairing works
 

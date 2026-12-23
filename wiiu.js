@@ -18,6 +18,8 @@
       return 'complete'
     },
   }
+  // The bridge sends B, A, Y, X. Games prompt for A, B, X, Y, so match the letters.
+  const letters = [1, 0, 3, 2]
   const pad = () => ({
     id: 'Wii U Pro Controller (Vendor: 057e Product: 0330)',
     index: 0,
@@ -27,7 +29,7 @@
     axes: live.axes,
     vibrationActuator,
     buttons: Array.from({ length: 17 }, (_, n) => {
-      const pressed = !!((live.buttons >> n) & 1)
+      const pressed = !!((live.buttons >> (letters[n] ?? n)) & 1)
       return { pressed, touched: pressed, value: +pressed }
     }),
   })

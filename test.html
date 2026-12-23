@@ -18,7 +18,7 @@
 <button data-strength="0.4">Light buzz</button>
 <script src="/wiiu.js"></script>
 <script>
-  const names = ['B', 'A', 'Y', 'X', 'L', 'R', 'ZL', 'ZR', '−', '+', 'L stick', 'R stick', 'Up', 'Down', 'Left', 'Right', 'Home']
+  const names = ['A', 'B', 'X', 'Y', 'L', 'R', 'ZL', 'ZR', '−', '+', 'L stick', 'R stick', 'Up', 'Down', 'Left', 'Right', 'Home']
   const $ = (id) => document.getElementById(id)
   const keys = names.map((name) => $('buttons').appendChild(Object.assign(document.createElement('span'), { textContent: name })))
   addEventListener('wiiu-status', ({ detail }) => {
